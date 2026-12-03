@@ -41,6 +41,19 @@ python -m http.server 8000
 `index.html` の `<ul class="tiles">` 内の `<li>...</li>` を複製し、
 `images/tiles/` に画像を追加、`pages/` に遷移先ページを足すだけ。
 
+## 旅のしおりを追加・更新するには
+しおりは「旅」ページ（`/pages/travel.html`）の下の「旅のしおり」欄から開けます。
+
+1. `shiori/` に JSON を1つ置く（`shiori/2026-12-atami.json` をコピーして書き換えるのが早い）
+   - `id` がページ名になる（例: `2026-12-atami` → `/pages/shiori/2026-12-atami.html`）
+   - 日程は `days[].items[]`（`time` / `title` / `place` / `url` か `map`（地図の検索語）/ `note` / `move`）
+   - 食べ歩きなどは `lists[].groups[].items[]`。`"craft": true` で 💀（クラフトビールあり）が付く
+   - `checklist`（確認・予約、チェックは閲覧した端末に保存）、`cautions`（注意）
+2. `python tools/build_shiori.py` を実行 → `pages/shiori/<id>.html` と旅ページの一覧欄が更新される
+3. コミットして push（GitHub Pages に反映）
+
+※ 旅ページは `tools/build_travel.py` でも生成されるが、しおり欄（`SHIORI_START`〜`SHIORI_END`）も一緒に出力するので消えない。
+
 ## 今後の予定
 - [x] ローカル(C:\dev\d-storage)へ移設し Git 管理（初回コミット済み）
 - [x] 独自ドメイン d-storage.me を取得（Cloudflare / 2026-08-05）

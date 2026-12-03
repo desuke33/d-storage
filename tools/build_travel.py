@@ -5,7 +5,9 @@
  - ギャラリー：写真＋動画（A方式＝自サイトで <video> 再生）
 使い方: python tools/build_travel.py
 """
-import os, re, json, glob, html
+import os, re, json, glob, html, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_shiori import section_html  # 旅のしおり欄（shiori/*.json）を一覧の下に残す
 
 ROOT      = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TRAVEL_JS = os.path.join(ROOT, "travels")
@@ -128,6 +130,7 @@ def render_list(trips):
       <ul class="tiles book-grid">
 {os.linesep.join(cards) if cards else '        <li><p class="page-lead">公開中の旅はまだありません。</p></li>'}
       </ul>
+{section_html()}
     </main>
 {FOOT}"""
     open(os.path.join(PAGES, "travel.html"), "w", encoding="utf-8").write(body)

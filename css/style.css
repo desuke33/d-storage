@@ -503,3 +503,58 @@ a:hover { color: var(--blue-deep); }
 @media (max-width: 560px) {
   .tgallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
 }
+
+/* ============================================================
+   旅のしおり（pages/shiori/*.html と 旅ページの一覧欄）
+   ============================================================ */
+.shiori-list { margin: 10px 0 40px; }
+.shiori-list-title { color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.5); margin:30px 0 6px; font-size:1.4rem; }
+.shiori-list .tile-label small { font-weight:400; opacity:.85; }
+
+.sh-nav { position:sticky; top:8px; z-index:5; display:flex; gap:8px; overflow-x:auto; padding:10px 12px; margin:6px 0 4px;
+  background:var(--surface-strong); backdrop-filter:blur(14px) saturate(120%); -webkit-backdrop-filter:blur(14px) saturate(120%);
+  border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); }
+.sh-nav a { flex-shrink:0; padding:6px 14px; border-radius:999px; background:var(--blue); color:#fff; font-size:.85rem; font-weight:700; }
+.sh-nav a:hover { background:var(--blue-deep); color:#fff; }
+#day1, #day2, #day3, #day4, #day5, #lists, #check { scroll-margin-top:70px; }
+
+.card h2 { margin:0 0 14px; color:var(--blue-deep); font-size:1.25rem; }
+.card h2 small { font-size:.85rem; color:var(--text-soft); font-weight:600; margin-left:6px; }
+.card h3 { margin:20px 0 8px; font-size:1rem; }
+
+.sh-info { display:grid; grid-template-columns:auto 1fr; gap:8px 16px; margin:0; }
+.sh-info dt { font-weight:700; color:var(--blue-deep); white-space:nowrap; }
+.sh-info dd { margin:0; }
+.sh-info .badge { display:inline-block; margin:0 6px 6px 0; font-size:.8rem; }
+
+.sh-timeline { list-style:none; margin:0; padding:0; }
+.sh-item { display:grid; grid-template-columns:7.2em 1fr; gap:12px; padding:10px 0; border-top:1px solid var(--border); }
+.sh-item:first-child { border-top:none; }
+.sh-item.is-strong { background:rgba(224,180,99,.16); border-radius:10px; padding:10px 8px; margin:0 -8px; }
+.sh-time { font-weight:800; color:var(--blue); font-variant-numeric:tabular-nums; font-size:.92rem; }
+.sh-what { display:flex; gap:8px; align-items:flex-start; }
+.sh-icon { flex-shrink:0; width:1.4em; text-align:center; }
+.sh-place { display:block; font-size:.9rem; }
+.sh-note { margin:4px 0 0; font-size:.8rem; color:var(--text-soft); }
+.sh-move { padding:2px 0 2px 7.2em; font-size:.78rem; color:var(--text-soft); margin-left:12px; }
+
+.sh-lead { font-size:.85rem; color:var(--text-soft); margin:0 0 6px; }
+.sh-shops { list-style:none; padding:0; margin:0; }
+.sh-shops li { display:grid; grid-template-columns:1fr auto; gap:2px 12px; padding:8px 0; border-top:1px solid var(--border); }
+.sh-shop { font-weight:700; }
+.sh-desc { grid-column:1; font-size:.82rem; color:var(--text-soft); }
+.sh-hours { grid-column:2; grid-row:1 / span 2; font-size:.8rem; color:var(--blue-deep); text-align:right; white-space:nowrap; align-self:center; }
+
+.sh-check { list-style:none; padding:0; margin:0; }
+.sh-check li { padding:8px 0; border-top:1px solid var(--border); }
+.sh-check label { display:flex; gap:10px; align-items:flex-start; cursor:pointer; }
+.sh-check input { margin-top:5px; width:18px; height:18px; flex-shrink:0; }
+.sh-check li.is-done { opacity:.55; text-decoration:line-through; }
+.sh-updated { font-size:.8rem; color:#e9eefc; text-shadow:0 1px 5px rgba(0,0,0,.5); text-align:right; margin:0 0 30px; }
+
+@media (max-width:560px){
+  .card { padding:20px 16px; }
+  .sh-item { grid-template-columns:1fr; gap:2px; }
+  .sh-move { padding-left:0; margin-left:2.2em; }
+  .sh-hours { white-space:normal; }
+}
