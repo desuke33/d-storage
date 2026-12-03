@@ -356,13 +356,60 @@ a:hover { color: var(--blue-deep); }
 .tiles > li:nth-child(4){ animation-delay:.22s }
 .tiles > li:nth-child(5){ animation-delay:.28s }
 
-/* 相棒の白モフ犬 */
-#buddy-dog { position:fixed; left:0; bottom:6px; width:120px; height:120px; z-index:60; pointer-events:none; transform:translateX(20px); will-change:transform; }
-#buddy-dog .dog-bob { animation:dogBob .5s ease-in-out infinite alternate; transform-origin:50% 100%; }
-@keyframes dogBob { from{transform:translateY(0)} to{transform:translateY(-4px)} }
-#buddy-dog .dog-tail { transform-origin:30% 62%; animation:tailWag .35s ease-in-out infinite alternate; }
-@keyframes tailWag { from{transform:rotate(-16deg)} to{transform:rotate(14deg)} }
-@media (max-width:560px){ #buddy-dog{ width:92px; height:92px; } }
+/* 相棒の白モフ犬（js/buddy-dog.js）：自由にお散歩・表情3パターン */
+#buddy-dog { position:fixed; left:0; bottom:4px; width:120px; height:120px; z-index:60; cursor:pointer;
+  will-change:transform; -webkit-tap-highlight-color:transparent; }
+#buddy-dog svg { width:100%; height:100%; overflow:visible; display:block; }
+#buddy-dog .dog-all { transform-box:view-box; transform-origin:60px 110px; transition:transform .35s ease; }
+#buddy-dog[data-dir="l"] .dog-all { transform:scaleX(-1); }
+#buddy-dog .dog-shadow { transition:rx .3s; }
+
+/* 表情：data-face で切り替え */
+#buddy-dog .face { display:none; }
+#buddy-dog[data-face="normal"] .face-normal,
+#buddy-dog[data-face="happy"]  .face-happy,
+#buddy-dog[data-face="sleepy"] .face-sleepy { display:inline; }
+
+/* 足・しっぽ・からだ */
+#buddy-dog .dog-leg { transform-box:fill-box; transform-origin:50% 0; }
+#buddy-dog .dog-tail { transform-box:fill-box; transform-origin:85% 85%; animation:tailWag .45s ease-in-out infinite alternate; }
+#buddy-dog .dog-head { transform-box:fill-box; transform-origin:30% 80%; }
+@keyframes tailWag { from{transform:rotate(-14deg)} to{transform:rotate(12deg)} }
+@keyframes legA { from{transform:rotate(-24deg)} to{transform:rotate(24deg)} }
+@keyframes legB { from{transform:rotate(24deg)} to{transform:rotate(-24deg)} }
+@keyframes bodyBob { from{transform:translateY(0)} to{transform:translateY(-3px)} }
+@keyframes sniff { 0%,100%{transform:rotate(0)} 50%{transform:rotate(16deg) translateY(4px)} }
+@keyframes breathe { from{transform:scaleY(1)} to{transform:scaleY(.96)} }
+@keyframes jump { 0%{transform:translateY(0)} 40%{transform:translateY(-34px)} 70%{transform:translateY(0)} 85%{transform:translateY(-8px)} 100%{transform:translateY(0)} }
+
+#buddy-dog[data-mode="walk"] .leg-fl, #buddy-dog[data-mode="walk"] .leg-br { animation:legA .42s ease-in-out infinite alternate; }
+#buddy-dog[data-mode="walk"] .leg-fr, #buddy-dog[data-mode="walk"] .leg-bl { animation:legB .42s ease-in-out infinite alternate; }
+#buddy-dog[data-mode="walk"] svg { animation:bodyBob .42s ease-in-out infinite alternate; }
+#buddy-dog[data-mode="run"] .leg-fl, #buddy-dog[data-mode="run"] .leg-br { animation:legA .18s linear infinite alternate; }
+#buddy-dog[data-mode="run"] .leg-fr, #buddy-dog[data-mode="run"] .leg-bl { animation:legB .18s linear infinite alternate; }
+#buddy-dog[data-mode="run"] svg { animation:bodyBob .18s ease-in-out infinite alternate; }
+#buddy-dog[data-mode="run"] .dog-tail { animation-duration:.2s; }
+#buddy-dog[data-mode="sniff"] .dog-head { animation:sniff .6s ease-in-out infinite; }
+#buddy-dog[data-mode="sit"] .leg-bl, #buddy-dog[data-mode="sit"] .leg-br { transform:translate(4px,-6px) rotate(70deg); }
+#buddy-dog[data-mode="sit"] .dog-body { transform:translateY(3px); }
+#buddy-dog[data-mode="nap"] .dog-leg { transform:rotate(80deg) scaleY(.7); }
+#buddy-dog[data-mode="nap"] .dog-all > .dog-body, #buddy-dog[data-mode="nap"] .dog-head { transform:translateY(12px); }
+#buddy-dog[data-mode="nap"] .dog-body { animation:breathe 1.6s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:50% 100%; }
+#buddy-dog[data-mode="nap"] .dog-tail { animation:none; transform:translateY(10px); }
+#buddy-dog.is-jump svg { animation:jump .7s ease-out; }
+
+/* おひるねの zzz と、タップしたときのハート */
+#buddy-dog .dog-zzz, #buddy-dog .dog-heart { position:absolute; pointer-events:none; opacity:0; font-weight:800; }
+#buddy-dog .dog-zzz { right:6px; top:0; color:#eaf1ff; text-shadow:0 1px 5px rgba(0,0,0,.6); font-size:14px; letter-spacing:2px; }
+#buddy-dog .dog-zzz span:nth-child(1){ font-size:17px; } #buddy-dog .dog-zzz span:nth-child(2){ font-size:21px; }
+#buddy-dog[data-dir="l"] .dog-zzz { right:auto; left:6px; }
+#buddy-dog[data-mode="nap"] .dog-zzz { animation:zzz 2.4s ease-in-out infinite; }
+@keyframes zzz { 0%{opacity:0; transform:translateY(8px)} 30%{opacity:1} 100%{opacity:0; transform:translateY(-14px)} }
+#buddy-dog .dog-heart { left:50%; top:-6px; color:#ff6b8a; font-size:22px; text-shadow:0 1px 4px rgba(0,0,0,.3); }
+#buddy-dog.is-love .dog-heart { animation:heart 1.3s ease-out; }
+@keyframes heart { 0%{opacity:0; transform:translate(-50%,10px) scale(.6)} 25%{opacity:1; transform:translate(-50%,0) scale(1.15)} 100%{opacity:0; transform:translate(-50%,-26px) scale(1)} }
+
+@media (max-width:560px){ #buddy-dog{ width:84px; height:84px; } }
 
 /* 最近読んだ本の棚（青×ガラス） */
 .recent { text-align:center; margin:10px 0 90px; }
@@ -420,7 +467,7 @@ a:hover { color: var(--blue-deep); }
 /* 追加アニメの動き軽減 */
 @media (prefers-reduced-motion: reduce){
   .hero > *, .tiles > li, .item-box, .recent, .book-controls, .book-detail { animation:none !important; }
-  #buddy-dog .dog-bob, #buddy-dog .dog-tail { animation:none !important; }
+  #buddy-dog *, #buddy-dog svg { animation:none !important; }
 }
 
 /* ============================================================
