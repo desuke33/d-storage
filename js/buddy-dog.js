@@ -32,11 +32,11 @@
         '<g class="dog-leg leg-fr"><rect x="77" y="88" width="11" height="21" rx="5.5" fill="' + C + '" stroke="' + L + '" stroke-width="2"/></g>' +
         // あたま
         '<g class="dog-head">' +
-          // 耳
-          '<path class="ear ear-b" d="M78 40 L74 20 L91 34 Z" fill="' + C + '" stroke="' + L + '" stroke-width="2" stroke-linejoin="round"/>' +
-          '<path class="ear ear-f" d="M98 37 L108 20 L106 41 Z" fill="' + C + '" stroke="' + L + '" stroke-width="2" stroke-linejoin="round"/>' +
-          '<path d="M78 36 L76 25 L86 33 Z" fill="#f7c6cf"/>' +
-          '<path d="M101 36 L106 26 L105 38 Z" fill="#f7c6cf"/>' +
+          // 耳（まるい）
+          '<ellipse class="ear ear-b" cx="80" cy="35" rx="8.5" ry="10.5" transform="rotate(-22 80 35)" fill="' + C + '" stroke="' + L + '" stroke-width="2"/>' +
+          '<ellipse class="ear ear-f" cx="102" cy="34" rx="8.5" ry="10.5" transform="rotate(20 102 34)" fill="' + C + '" stroke="' + L + '" stroke-width="2"/>' +
+          '<ellipse cx="80.5" cy="36" rx="4.2" ry="6" transform="rotate(-22 80.5 36)" fill="#f7c6cf"/>' +
+          '<ellipse cx="101.5" cy="35" rx="4.2" ry="6" transform="rotate(20 101.5 35)" fill="#f7c6cf"/>' +
           // 顔のモフ
           '<circle cx="90" cy="54" r="21" fill="' + C + '" stroke="' + L + '" stroke-width="2"/>' +
           '<circle cx="76" cy="60" r="8" fill="' + C + '"/><circle cx="84" cy="70" r="8" fill="' + C + '"/>' +
@@ -52,22 +52,22 @@
             '<circle cx="99" cy="49" r="3" fill="' + INK + '"/><circle cx="100" cy="48" r="1" fill="#fff"/>' +
             '<path d="M99 64 Q102 67 105 64" fill="none" stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round"/>' +
           '</g>' +
-          // 表情②にっこり
+          // 表情②にっこり（目は●のまま、口を開けて笑う）
           '<g class="face face-happy">' +
-            '<path d="M84.5 51 Q88 46 91.5 51" fill="none" stroke="' + INK + '" stroke-width="2.2" stroke-linecap="round"/>' +
-            '<path d="M96 50 Q99 45.5 102 50" fill="none" stroke="' + INK + '" stroke-width="2.2" stroke-linecap="round"/>' +
+            '<circle cx="88" cy="50" r="3.2" fill="' + INK + '"/><circle cx="89" cy="49" r="1.1" fill="#fff"/>' +
+            '<circle cx="99" cy="49" r="3" fill="' + INK + '"/><circle cx="100" cy="48" r="1" fill="#fff"/>' +
             '<path d="M97 63 Q102 71 107 63 Z" fill="#8c2f39" stroke="' + INK + '" stroke-width="1.4" stroke-linejoin="round"/>' +
             '<path d="M99.5 66.5 Q102 70.5 104.5 66.5 Q102 65 99.5 66.5 Z" fill="#ff8fa3"/>' +
+            '<ellipse cx="84" cy="62" rx="5.5" ry="3.6" fill="#ff9fb2" opacity=".6"/>' +
           '</g>' +
-          // 表情③おねむ
+          // 表情③おねむ（目は●のまま、小さく「ふぁ〜」とあくび）
           '<g class="face face-sleepy">' +
-            '<path d="M84.5 50 Q88 53.5 91.5 50" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/>' +
-            '<path d="M96 49 Q99 52.5 102 49" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/>' +
-            '<path d="M100 65 Q102 66.5 104 65" fill="none" stroke="' + INK + '" stroke-width="1.4" stroke-linecap="round"/>' +
+            '<circle cx="88" cy="51" r="2.6" fill="' + INK + '"/>' +
+            '<circle cx="99" cy="50" r="2.4" fill="' + INK + '"/>' +
+            '<ellipse cx="102" cy="66" rx="2.4" ry="2" fill="#8c2f39" stroke="' + INK + '" stroke-width="1.2"/>' +
           '</g>' +
-          // 首輪（サイトの青×金）
-          '<path d="M74 66 Q88 78 104 70" fill="none" stroke="#1e63d0" stroke-width="4" stroke-linecap="round"/>' +
-          '<circle cx="90" cy="75" r="3.6" fill="#e0b463" stroke="#b98a35" stroke-width="1"/>' +
+          // 首輪（黒）
+          '<path d="M74 66 Q88 78 104 70" fill="none" stroke="#1b1b1f" stroke-width="4" stroke-linecap="round"/>' +
         '</g>' +
       '</g>' +
       // おひるねの Zzz（おしりの向きに関係なく読めるよう、反転しない別グループ）
