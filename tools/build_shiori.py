@@ -16,7 +16,9 @@ OUT    = os.path.join(PAGES, "shiori")
 TRAVEL = os.path.join(PAGES, "travel.html")
 MARK_S, MARK_E = "<!-- SHIORI_START -->", "<!-- SHIORI_END -->"
 
-e = lambda s: html.escape(str(s or ""))
+def e(s):
+    """HTMLエスケープ。文中の改行(\n)はスマホ向けの改行<br>にする"""
+    return html.escape(str(s or "")).replace("\n", "<br>")
 WD = "月火水木金土日"
 
 
@@ -37,7 +39,7 @@ def period(t):
             return d
     s, en = t.get("start", ""), t.get("end", "")
     if s and en and s != en:
-        return f"{fmt(s)} 〜 {fmt(en)}"
+        return f"{fmt(s)} 〜 {fmt(en)}"  # 一覧カード用（ページ見出しは下で改行）
     return fmt(s or en)
 
 
@@ -52,6 +54,8 @@ def link_of(x):
 def a(text, href):
     if not href:
         return e(text)
+    if href.startswith("#"):
+        return f'<a href="{e(href)}">{e(text)}</a>'
     return f'<a href="{e(href)}" target="_blank" rel="noopener">{e(text)}</a>'
 
 
@@ -170,11 +174,12 @@ def render(t):
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <div class="wrap">
+  <div class="wrap sh-page">
     <header class="page-header">
       <a class="back-link" href="/pages/travel.html">← 旅にもどる</a>
       <h1 class="page-title">{e(t['title'])}</h1>
-      <p class="page-lead">{e(period(t))}・{e(t.get('area'))}<br>{e(t.get('lead'))}</p>
+      <p class="page-lead sh-period">{e(period(t))}<br>{e(t.get('area'))}</p>
+      <p class="page-lead sh-headlead">{e(t.get('lead'))}</p>
     </header>
     <nav class="sh-nav">{days_nav}</nav>
     <main>
