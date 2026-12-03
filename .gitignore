@@ -15,3 +15,4 @@ desktop.ini
 # 秘密情報（Notionトークン等）— 絶対に公開リポジトリへ入れない
 tools/.env
 .env
+__pycache__/
