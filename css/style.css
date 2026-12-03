@@ -528,7 +528,7 @@ a:hover { color: var(--blue-deep); }
 .sh-nav::-webkit-scrollbar { display:none; }
 .sh-nav a { flex-shrink:0; padding:8px 16px; border-radius:999px; background:var(--blue); color:#fff; font-size:.9rem; font-weight:700; }
 .sh-nav a:hover { background:var(--blue-deep); color:#fff; }
-.sh-page [id^="day"], #lists, #check { scroll-margin-top:64px; }
+.sh-page section[id] { scroll-margin-top:64px; }
 
 .sh-page .card { padding: 18px 16px; margin: 14px 0; }
 .sh-page .card h2 { margin:0 0 10px; color:var(--blue-deep); font-size:1.2rem; line-height:1.4; }

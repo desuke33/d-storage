@@ -85,8 +85,8 @@ def section_html(items=None):
 # ---------- 各しおりページ ----------
 def render(t):
     days_nav = "".join(f'<a href="#day{i+1}">{e(d["label"])}</a>' for i, d in enumerate(t.get("days", [])))
-    if t.get("lists"):
-        days_nav += '<a href="#lists">食べ歩き</a>'
+    for L in t.get("lists", []):
+        days_nav += f'<a href="#{e(L.get("id") or "lists")}">{e(L.get("nav") or L["title"].split()[-1].split("(")[0])}</a>'
     if t.get("checklist"):
         days_nav += '<a href="#check">確認・予約</a>'
 
@@ -138,7 +138,7 @@ def render(t):
               <span class="sh-desc">{e(x.get('desc'))}</span><span class="sh-hours">{e(x.get('hours'))}</span></li>"""
                           for x in g.get("items", []))
             groups.append(f'          <h3>{e(g["title"])}</h3>\n          <ul class="sh-shops">{lis}\n          </ul>')
-        lists.append(f"""      <section class="card" id="lists">
+        lists.append(f"""      <section class="card" id="{e(L.get('id') or 'lists')}">
         <h2>{e(L['title'])}</h2>
         <p class="sh-lead">{e(L.get('lead'))}</p>
 {chr(10).join(groups)}
